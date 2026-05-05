@@ -15,9 +15,16 @@ struct ContentView: View {
             //Color.white
             //  .ignoresSafeArea()
             
-            Image("photo")
-                .resizable()
-                .ignoresSafeArea()
+            LinearGradient(
+              colors: [
+                Color(red: 0.95, green: 0.55, blue: 0.25),
+                Color(red: 0.55, green: 0.20, blue: 0.45),
+                Color(red: 0.10, green: 0.10, blue: 0.30)
+              ],
+              startPoint: .top,
+              endPoint: .bottom
+            )
+            .ignoresSafeArea()
             
             VStack {
                 HStack {
