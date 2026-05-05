@@ -1,0 +1,43 @@
+{
+  "name": "SpeedRun",
+  "options": {
+    "createIntermediateGroups": true,
+    "deploymentTarget": {
+      "iOS": "15.5"
+    }
+  },
+  "targets": {
+    "SpeedRun": {
+      "type": "application",
+      "platform": "iOS",
+      "deploymentTarget": "15.5",
+      "sources": [
+        {
+          "path": "SpeedRun"
+        }
+      ],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.Dante-Cesa.SpeedRun",
+          "TARGETED_DEVICE_FAMILY": "1,2",
+          "GENERATE_INFOPLIST_FILE": "YES",
+          "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+          "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+          "SWIFT_VERSION": "5.0",
+          "CURRENT_PROJECT_VERSION": "1",
+          "MARKETING_VERSION": "1.0",
+          "DEVELOPMENT_ASSET_PATHS": "\"SpeedRun/Preview Content\""
+        }
+      },
+      "info": {
+        "path": "SpeedRun/Info.plist",
+        "properties": {
+          "UILaunchScreen": {},
+          "UIApplicationSceneManifest": {
+            "UIApplicationSupportsMultipleScenes": false
+          }
+        }
+      }
+    }
+  }
+}
