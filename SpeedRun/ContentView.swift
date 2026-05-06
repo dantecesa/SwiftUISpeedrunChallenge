@@ -63,15 +63,25 @@ struct ContentView: View {
                 .padding(.bottom, 10)
                 
                 VStack {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack (spacing: 20) {
-                            ForEach(0..<modes.count) { modesIndex in
-                                Text(modes[modesIndex])
-                                    .foregroundColor(modesIndex == 2 ? .yellow : .white)
-                                    .font(.system(size: 15, weight: .bold, design: .monospaced))
+                    GeometryReader { geo in
+                        ScrollViewReader { proxy in
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 20) {
+                                    ForEach(0..<modes.count, id: \.self) { modesIndex in
+                                        Text(modes[modesIndex])
+                                            .foregroundColor(modesIndex == 2 ? .yellow : .white)
+                                            .font(.system(size: 15, weight: .bold, design: .monospaced))
+                                            .id(modesIndex)
+                                    }
+                                }
+                                .padding(.horizontal, geo.size.width / 2)
+                            }
+                            .onAppear {
+                                proxy.scrollTo(2, anchor: .center)
                             }
                         }
                     }
+                    .frame(height: 20)
                     
                     HStack {
                         Image("photo")
